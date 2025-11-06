@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import DataCard from "./DataCard";
 import datasets from "../datasets";
 // Mock dataset data
 
@@ -8,6 +9,8 @@ const DatasetSearch = () => {
   const [priceFilter, setPriceFilter] = useState("all");
   const [qualityFilter, setQualityFilter] = useState("all");
   const [sortBy, setSortBy] = useState("name");
+
+  console.log(searchTerm);
 
   // Search and filter logic
   useEffect(() => {
@@ -160,73 +163,12 @@ const DatasetSearch = () => {
       {/* Dataset Cards */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {filteredDatasets.map((dataset) => (
-          <div
-            className="bg-white rounded-lg shadow-md p-6 border"
-            style={{ borderColor: "#e5e7eb" }}
-          >
-            <div className="flex justify-between items-start mb-3">
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                {dataset.name}
-              </h3>
-              <div className="text-right">
-                <div className="text-2xl font-bold text-green-600">
-                  ${dataset.price.toLocaleString()}
-                </div>
-                <div className="text-sm text-gray-500">one-time</div>
-              </div>
-            </div>
-
-            <p className="text-gray-600 mb-4">{dataset.description}</p>
-
-            <div className="grid grid-cols-2 gap-4 mb-4">
-              <div>
-                <span className="text-sm text-gray-500">Provider:</span>
-                <div className="font-medium">{dataset.provider}</div>
-              </div>
-              <div>
-                <span className="text-sm text-gray-500">Records:</span>
-                <div className="font-medium">
-                  {dataset.records.toLocaleString()}
-                </div>
-              </div>
-              <div>
-                <span className="text-sm text-gray-500">Quality Score:</span>
-                <div className="font-medium">
-                  <span
-                    style={{
-                      color:
-                        dataset.qualityScore >= 90
-                          ? "#059669"
-                          : dataset.qualityScore >= 80
-                          ? "#d97706"
-                          : "#dc2626",
-                    }}
-                  >
-                    {dataset.qualityScore}/100
-                  </span>
-                </div>
-              </div>
-              <div>
-                <span className="text-sm text-gray-500">Last Updated:</span>
-                <div className="font-medium">{dataset.lastUpdated}</div>
-              </div>
-            </div>
-
-            <div className="flex gap-3">
-              <button
-                className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 flex-1"
-                onClick={() => alert("View details for: " + dataset.name)}
-              >
-                View Details
-              </button>
-              <button
-                className="border border-blue-600 text-blue-600 px-4 py-2 rounded-md hover:bg-blue-50 flex-1"
-                onClick={() => alert("Request sample for: " + dataset.name)}
-              >
-                Request Sample
-              </button>
-            </div>
-          </div>
+          <DataCard
+            key={dataset.id}
+            {...dataset}
+            onViewDetails={() => alert("View details for: " + dataset.name)}
+            onRequestSample={() => alert("Request sample for: " + dataset.name)}
+          />
         ))}
       </div>
 
