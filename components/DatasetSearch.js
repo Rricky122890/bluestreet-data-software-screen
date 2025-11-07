@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import DataCard from "./DataCard";
+import FilterBar from "./FilterBar";
 import datasets from "../datasets";
 // Mock dataset data
 
@@ -10,11 +11,9 @@ const DatasetSearch = () => {
   const [qualityFilter, setQualityFilter] = useState("all");
   const [sortBy, setSortBy] = useState("name");
 
-  console.log(searchTerm);
-
   // Search and filter logic
   useEffect(() => {
-    let result = datasets;
+    let result = [...datasets];
 
     // Search filter
     if (searchTerm) {
@@ -74,6 +73,13 @@ const DatasetSearch = () => {
     setSearchTerm(e.target.value);
   };
 
+  const handleClearFilters = () => {
+    setSearchTerm("");
+    setPriceFilter("all");
+    setQualityFilter("all");
+    setSortBy("name");
+  };
+
   return (
     <div className="container mx-auto p-6">
       <h1 className="text-3xl font-bold mb-6" style={{ color: "#2563eb" }}>
@@ -81,77 +87,17 @@ const DatasetSearch = () => {
       </h1>
 
       {/* Search and Filters Section */}
-      <div
-        className="bg-white p-6 rounded-lg shadow-md mb-6"
-        style={{ border: "1px solid #e5e7eb" }}
-      >
-        {/* Search Input */}
-        <div className="mb-4">
-          <input
-            type="text"
-            placeholder="Search datasets..."
-            value={searchTerm}
-            onChange={handleSearchChange}
-            className="w-full p-3 border border-gray-300 rounded-lg"
-            style={{ fontSize: "16px" }}
-          />
-        </div>
-
-        {/* Filters */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Price Filter */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Price Range
-            </label>
-            <select
-              value={priceFilter}
-              onChange={(e) => setPriceFilter(e.target.value)}
-              className="w-full p-2 border border-gray-300 rounded-md"
-            >
-              <option value="all">All Prices</option>
-              <option value="low">Under $2,000</option>
-              <option value="medium">$2,000 - $3,500</option>
-              <option value="high">$3,500+</option>
-            </select>
-          </div>
-
-          {/* Quality Filter */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Quality Score
-            </label>
-            <select
-              value={qualityFilter}
-              onChange={(e) => setQualityFilter(e.target.value)}
-              className="w-full p-2 border border-gray-300 rounded-md"
-            >
-              <option value="all">All Quality Levels</option>
-              <option value="high">90+ (Premium)</option>
-              <option value="medium">80-89 (Good)</option>
-              <option value="low">Under 80 (Basic)</option>
-            </select>
-          </div>
-
-          {/* Sort By */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Sort By
-            </label>
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="w-full p-2 border border-gray-300 rounded-md"
-            >
-              <option value="name">Name (A-Z)</option>
-              <option value="price-low">Price (Low to High)</option>
-              <option value="price-high">Price (High to Low)</option>
-              <option value="quality">Quality Score</option>
-              <option value="records">Record Count</option>
-            </select>
-          </div>
-        </div>
-      </div>
+      <FilterBar
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+        priceFilter={priceFilter}
+        setPriceFilter={setPriceFilter}
+        qualityFilter={qualityFilter}
+        setQualityFilter={setQualityFilter}
+        sortBy={sortBy}
+        setSortBy={setSortBy}
+        onClearFilters={handleClearFilters}
+      />
 
       {/* Results Section */}
       <div className="mb-4">
